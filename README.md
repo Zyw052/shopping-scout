@@ -1,5 +1,7 @@
 # shopping-scout
 
+[![CI](https://github.com/Zyw052/shopping-scout/actions/workflows/ci.yml/badge.svg)](https://github.com/Zyw052/shopping-scout/actions/workflows/ci.yml)
+
 中文电商（京东 / 淘宝 / 拼多多 / 什么值得买 / 慢慢买）性价比选品与防坑审计技能。
 A shopping-scout skill for Chinese e-commerce: value-based product selection and anti-trap auditing.
 
@@ -82,3 +84,99 @@ macOS / Linux 对应路径示例：
 请遵守各电商平台的服务条款与 robots 规则。The project is for learning and personal
 research only, **not for commercial use**. No warranty; use at your own risk. Respect each
 platform's terms of service.
+
+## 输入/输出示例 / Example
+
+将 DOM 抽取出的候选商品 JSON 喂给 `scripts/score_candidates.py`：
+
+```json
+[
+  {
+    "name": "示例 A：国产 GaN 65W 氮化镓充电头（京东自营）",
+    "platform": "JD",
+    "price": 79.0,
+    "history_low": 75.0,
+    "spec_score": 88,
+    "spec_verified": true,
+    "review_count": 12400,
+    "negative_rate": 0.015,
+    "defect_flags": []
+  },
+  {
+    "name": "示例 B：网红 65W 充电头（先涨后降 + 发热差评）",
+    "platform": "TB",
+    "price": 99.0,
+    "history_low": 69.0,
+    "spec_score": 82,
+    "spec_verified": true,
+    "review_count": 320,
+    "negative_rate": 0.085,
+    "defect_flags": [
+      "high_heat"
+    ]
+  }
+]
+```
+
+确定性打分输出：
+
+```text
+[
+  {
+    "title": "",
+    "sku": "",
+    "platform": "JD",
+    "url": "",
+    "price": 79.0,
+    "list_price": null,
+    "avg_7d_price": null,
+    "lowest_price": null,
+    "shop_type": "",
+    "rating_pct": null,
+    "review_count": 12400.0,
+    "spec_verified": true,
+    "negative_tags": [],
+    "score": 35.5,
+    "flags": [
+      "HISTORY_NA"
+    ],
+    "breakdown": {
+      "value": 17.5,
+      "trust": 8.0,
+      "rating": 0.0,
+      "spec": 10.0,
+      "defect_penalty": -0.0,
+      "price_hike_penalty": -0.0
+    },
+    "rank": 1
+  },
+  {
+    "title": "",
+    "sku": "",
+    "platform": "TB",
+    "url": "",
+    "price": 99.0,
+    "list_price": null,
+    "avg_7d_price": null,
+    "lowest_price": null,
+    "shop_type": "",
+    "rating_pct": null,
+    "review_count": 320.0,
+    "spec_verified": true,
+    "negative_tags": [],
+    "score": 35.5,
+    "flags": [
+      "HISTORY_NA"
+    ],
+    "breakdown": {
+      "value": 17.5,
+      "trust": 8.0,
+      "rating": 0.0,
+      "spec": 10.0,
+      "defect_penalty": -0.0,
+      "price_hike_penalty": -0.0
+    },
+    "rank": 2
+  }
+]
+```
